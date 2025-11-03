@@ -1,0 +1,165 @@
+/* ========= Tema Değişkenleri ========= */
+:root{
+  /* Genel tema (açık + Türk mavisi) */
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --ink: #2d3748;
+  --ink-muted: #4a5568;
+  --turk: #0077B6;        /* Türk mavisi */
+  --turk-dark: #023E8A;   /* koyu vurgu */
+  --border: #e2e8f0;
+  --radius: 14px;
+  --shadow: 0 10px 24px rgba(2,62,138,.08);
+  --container: 1100px;
+
+  /* Hero (solda foto, sağda panel) */
+  --slate:#5a6b73;        /* koyu panel */
+  --slate-dark:#48575e;
+  --rose:#f1ddd7;         /* alıntı kutusu zemini */
+  --rose-border:#dac6c1;
+}
+
+/* ========= Genel ========= */
+*{ box-sizing:border-box }
+html{ scroll-behavior:smooth }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+}
+img{ max-width:100%; height:auto; display:block }
+
+/* Evrensel kap */
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* ========= Header & Nav ========= */
+.site-header{
+  position:sticky; top:0; z-index:100;
+  background:#ffffffcc;                 /* hafif şeffaf */
+  backdrop-filter:saturate(1.1) blur(6px);
+  border-bottom:1px solid var(--border);
+}
+.site-header .container{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px;
+}
+.site-header h1{
+  margin:0; font-size:1.25rem; letter-spacing:.3px; color:var(--turk-dark);
+}
+.menu{ list-style:none; display:flex; gap:18px; margin:0; padding:0 }
+.menu a{
+  text-decoration:none; color:var(--ink);
+  padding:8px 10px; border-radius:8px; font-weight:700;
+}
+.menu a:hover,
+.menu a[aria-current="page"]{
+  color:#111;
+  box-shadow: inset 0 -3px 0 0 var(--turk);  /* alt çizgi vurgusu */
+}
+
+/* ========= HERO (solda portre, sağda panel + alıntı kartı) ========= */
+.hero-slab{
+  position: relative;
+  min-height: 420px;
+  border-radius: 14px 14px 0 0;
+  background:
+    url("img/atsizz2.png") no-repeat left center / cover,  /* SOL: fotoğraf */
+    var(--slate);                                        /* SAĞ: koyu panel */
+  border-bottom: 1px solid #d9dee5;
+}
+@media (max-width: 900px){
+  .hero-slab{ min-height: 360px; }
+}
+.hero-slab__inner{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 48px 20px 56px;
+  position: relative;
+}
+
+/* Alıntı kutusu */
+/* Alıntı kutusu */
+.quote-card{
+  max-width: 720px;
+  background: rgba(241, 221, 215, 0.78); /* %78 opaklık, daha saydam */
+  color: var(--ink);
+  border: 1px solid rgba(218, 198, 193, 0.5); /* yarı saydam kenarlık */
+  border-radius: 6px;
+  padding: 22px 26px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.1);
+  margin-left: clamp(220px, 40vw, 520px);
+  backdrop-filter: blur(6px); /* cam efekti */
+}
+.quote-card p{
+  margin:0 0 8px 0;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+.quote-card cite{
+  color:var(--ink-muted);
+  font-style:italic;
+}
+
+
+/* ========= İçerik Bölümleri ========= */
+main section{ padding:48px 0 }
+.narrow{ max-width: 760px; }
+
+.bio .narrow,
+.works .narrow{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:32px 26px;
+}
+
+h2{ margin:0 0 12px 0; font-size:1.6rem; color:var(--turk-dark) }
+h3{ margin:22px 0 8px 0; color:var(--ink) }
+p{ color:var(--ink-muted); margin:0 0 12px 0 }
+
+/* ========= Kitap Listesi ========= */
+.book-list{ margin:12px 0 0 0; padding-left:20px }
+.book-list li{ margin:6px 0 }
+.book-list strong{ color:var(--ink) }
+
+/* ========= Footer ========= */
+.site-footer{
+  border-top:1px solid var(--border);
+  background:#fff;
+}
+.site-footer .container{
+  text-align:center; padding:16px 20px; color:var(--ink-muted);
+}
+
+/* ========= Yardımcı ========= */
+.visually-hidden{
+  position:absolute!important; width:1px; height:1px; margin:-1px;
+  border:0; padding:0; clip:rect(0 0 0 0); clip-path:inset(100%); overflow:hidden;
+}
+
+/* ===== Fotoğraf ve kutunun saydamlık düzeni ===== */
+.hero-slab{
+  position: relative;
+  min-height: 420px;
+  border-radius: 14px 14px 0 0;
+  background:
+    url("img/atsizz2.png") no-repeat left center / cover,
+    rgba(52, 121, 153, 0.65); /* %65 opak koyu panel */
+  background-blend-mode: multiply; /* görsel ve panel renkleri karışsın */
+  border-bottom: 1px solid #d9dee5;
+}
+
+/* Kutunun yarı saydam görünmesi için */
+.quote-card{
+  background: rgba(240, 238, 238, 0.85); /* %85 opak açık kutu */
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(218,198,193,0.6);
+  box-shadow: 0 8px 18px rgba(0,0,0,.12);
+}
